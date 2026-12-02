@@ -8,6 +8,10 @@ const TALLY_FORM_URL = import.meta.env.VITE_TALLY_FORM_URL;
 
 export default function App() {
   const [showSetupNotice, setShowSetupNotice] = useState(false);
+  const [isSubmitted] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('submitted') === 'true';
+  });
 
   const handleBecomeClient = () => {
     const result = openTallyForm(TALLY_FORM_URL);
@@ -80,6 +84,12 @@ export default function App() {
             Become a Client &rarr;
           </Button>
         </div>
+
+        {isSubmitted ? (
+          <div className="stech-cta__success" role="status">
+            Thanks for reaching out! Your details have been submitted and I&apos;ll get back to you soon.
+          </div>
+        ) : null}
 
         {showSetupNotice ? (
           <div className="stech-cta__warning" role="status">

@@ -34,7 +34,6 @@ export function openTallyForm(url) {
       layout: 'modal',
       width: 700,
       overlay: true,
-      autoClose: 1000,
     });
     return { opened: true, mode: 'popup' };
   }

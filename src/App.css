@@ -136,6 +136,15 @@
   line-height: 1.5;
 }
 
+.stech-cta__success {
+  padding: 0.75rem 1rem;
+  border: var(--nb-border-width) solid var(--nb-border-color);
+  background-color: var(--nb-accent-mint);
+  box-shadow: var(--nb-shadow-sm);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 .stech-footer {
   margin-top: auto;
   padding-top: var(--nb-space-4);
