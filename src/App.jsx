@@ -22,7 +22,7 @@ const HERO_HEADING = 'Capture the market';
 const HERO_LEAD =
   "Targeted, scalable ad campaigns built to improve your business' visibility";
 // Buttons
-const CTA_BUTTON_TEXT = 'Become a Client \u2192';
+const CTA_BUTTON_TEXT = 'Sign up \u2192';
 
 // Mission
 const MISSION_LABEL = 'Mission';
