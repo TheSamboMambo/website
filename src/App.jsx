@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { BrandMark, Button, Card, Divider } from './design-system';
 import { openTallyForm } from './utils/tally';
 import photoSam from './assets/photo_sam_2.jpeg';
@@ -25,6 +25,47 @@ export default function App() {
     if (typeof window === 'undefined') return false;
     return new URLSearchParams(window.location.search).get('submitted') === 'true';
   });
+  const quadRef = useRef(null);
+  const missionRef = useRef(null);
+  const qualifyRef = useRef(null);
+
+  useEffect(() => {
+    const quad = quadRef.current;
+    const mission = missionRef.current;
+    const qualify = qualifyRef.current;
+    if (!quad || !mission || !qualify) return;
+
+    const SLANT = 88;
+    const RIGHT_INSET_END = 18;
+
+    const updateDiagonal = () => {
+      const quadRect = quad.getBoundingClientRect();
+      const missionRect = mission.getBoundingClientRect();
+      const qualifyRect = qualify.getBoundingClientRect();
+      const totalHeight = quadRect.height;
+      if (totalHeight <= 0) return;
+
+      const y1 = missionRect.bottom - quadRect.top;
+      const y2 = qualifyRect.top - quadRect.top;
+
+      const l1 = Math.round((SLANT * y1) / totalHeight);
+      const l2 = Math.round((SLANT * y2) / totalHeight);
+      const r1 = RIGHT_INSET_END + (SLANT - l1);
+      const r2 = RIGHT_INSET_END + (SLANT - l2);
+
+      quad.style.setProperty('--l1', `${l1}px`);
+      quad.style.setProperty('--l2', `${l2}px`);
+      quad.style.setProperty('--r1', `${r1}px`);
+      quad.style.setProperty('--r2', `${r2}px`);
+    };
+
+    updateDiagonal();
+    const observer = new ResizeObserver(updateDiagonal);
+    observer.observe(quad);
+    observer.observe(mission);
+    observer.observe(qualify);
+    return () => observer.disconnect();
+  }, []);
 
   const handleBecomeClient = () => {
     const result = openTallyForm(TALLY_FORM_URL);
@@ -63,27 +104,39 @@ export default function App() {
         </p>
       </section>
 
-      <div className="stech-sections">
-        <Card label="Mission" labelTone="mint">
-          <p className="nb-copy">
-            Scale businesses in South Africa by connecting them
-            with more of their clients. This can be done through ad campaigns that ensure more customers and engagement.
-          </p>
-        </Card>
+      <section
+        ref={quadRef}
+        className="stech-quad"
+        aria-label="Mission, services, qualification, and client onboarding"
+      >
+        <div ref={missionRef} className="stech-trap stech-trap--top-left">
+          <div className="stech-trap__frame">
+            <div className="stech-trap__inner">
+              <span className="nb-card__label nb-card__label--mint">Mission</span>
+              <p className="nb-copy">
+                Scale businesses in South Africa by connecting them
+                with more of their clients. This can be done through ad campaigns that ensure more customers and engagement.
+              </p>
+            </div>
+          </div>
+        </div>
 
-        <Card label="My Service" labelTone="lavender">
-          <ul className="nb-copy stech-list">
-            {SERVICE_ITEMS.map((item, index) => (
-              <li key={index} className="stech-list__item">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Card>
-      </div>
+        <div className="stech-trap stech-trap--top-right">
+          <div className="stech-trap__frame">
+            <div className="stech-trap__inner">
+              <span className="nb-card__label nb-card__label--lavender">My Service</span>
+              <ul className="nb-copy stech-list">
+                {SERVICE_ITEMS.map((item, index) => (
+                  <li key={index} className="stech-list__item">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
 
-      <section className="stech-split-row" aria-label="Qualification and client onboarding">
-        <div className="stech-trap stech-trap--left">
+        <div ref={qualifyRef} className="stech-trap stech-trap--bot-left">
           <div className="stech-trap__frame">
             <div className="stech-trap__inner">
               <span className="nb-card__label nb-card__label--yellow">
@@ -103,7 +156,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="stech-trap stech-trap--right">
+        <div className="stech-trap stech-trap--bot-right">
           <div className="stech-trap__frame">
             <div className="stech-trap__inner stech-cta__panel">
               <div className="stech-cta__copy">
