@@ -89,6 +89,14 @@
   background-color: var(--nb-accent-lavender);
 }
 
+.nb-card__label--peach {
+  background-color: var(--nb-accent-peach);
+}
+
+.nb-card__label--yellow {
+  background-color: var(--nb-accent-yellow);
+}
+
 /* Divider */
 .nb-divider {
   width: 100%;
