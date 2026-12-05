@@ -331,3 +331,7 @@
   border: var(--nb-border-width) solid var(--nb-border-color);
   box-shadow: var(--nb-shadow-md);
 }
+
+.nb-copy {
+  white-space: pre-line;
+}

@@ -20,15 +20,14 @@ const AVATAR_ALT = 'Samuel Schmutz — Founder of S-Tech';
 // Hero
 const HERO_HEADING = 'Capture the market';
 const HERO_LEAD =
-  "Targeted, scalable ad campaigns built to improve your business' visibility in South Africa";
-
+  "Targeted, scalable ad campaigns built to improve your business' visibility";
 // Buttons
 const CTA_BUTTON_TEXT = 'Become a Client \u2192';
 
 // Mission
 const MISSION_LABEL = 'Mission';
 const MISSION_TEXT =
-  'Scale businesses in South Africa by connecting them with more of their clients. This can be done through ad campaigns that ensure more customers and engagement.';
+  'Play a pivitol role in scaling local businesses in South Africa by connecting them with more of their clients. This can be done through ad campaigns that target new potential customers and create more engagement.';
 
 // Service
 const SERVICE_LABEL = 'My Service';
@@ -38,22 +37,22 @@ const SERVICE_ITEMS = [
 ];
 
 // Qualification
-const QUALIFY_LABEL = 'Do You Qualify?';
+const QUALIFY_LABEL = 'Is this you?';
 const QUALIFICATION_ITEMS = [
-  'Established business operating in South Africa',
-  'Ready to invest between R4000 - R5000 towards marketing per month',
-  'Capacity to handle an increase in client enquiries',
+  'Established business operating in South Africa, looking to scale your business?',
+  'Ready to invest between R4000 - R5000 towards marketing per month to reach your big dreams',
+  'Capacity to handle an increase in client enquiries? When the process starts can you handle the increase in volume?',
 ];
 
 // About Me
 const ABOUT_LABEL = 'About Me';
 const ABOUT_TEXT =
-  "I'm a final-year Data Engineering student at Stellenbosch University, passionate about using technology, automation, and problem-solving to boost South Africa's private sector.";
+  "I'm a final-year Data Engineering student at Stellenbosch University, passionate about using technology, automation, and problem-solving to boost South Africa's private sector. \n\nRight now I would like to scale your business, fill out the form to become a client!";
 
 // Bottom call to action
 const CTA_TITLE = 'Ready to scale your business?';
 const CTA_NOTE =
-  "Opens a short form to leave your details and I'll get back to you as soon as possible.";
+  "I will contact you to understand your business needs and create a plan for moving forward";
 
 // Notices
 const SUCCESS_NOTICE =
