@@ -298,3 +298,36 @@
   font-size: 0.78rem;
   color: var(--nb-ink-muted);
 }
+
+.stech-hero__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nb-space-3);
+}
+
+.stech-hero__top h1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.stech-hero__action {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .stech-hero__top {
+    flex-wrap: wrap;
+  }
+}
+
+.stech-cta__panel--wide {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  background-color: var(--nb-bg-surface);
+  border: var(--nb-border-width) solid var(--nb-border-color);
+  box-shadow: var(--nb-shadow-md);
+}
