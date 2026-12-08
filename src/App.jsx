@@ -40,8 +40,8 @@ const SERVICE_ITEMS = [
 const QUALIFY_LABEL = 'Is this you?';
 const QUALIFICATION_ITEMS = [
   'Established business operating in South Africa, looking to scale your business?',
-  'Ready to invest between R4000 - R5000 towards marketing per month to reach your big dreams',
-  'Capacity to handle an increase in client enquiries? When the process starts can you handle the increase in volume?',
+  'Ready to invest upwards of R6000 in marketing',
+  'Capacity to handle an increase in client enquiries?',
 ];
 
 // About Me
